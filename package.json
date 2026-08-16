@@ -1,12 +1,18 @@
 {
   "name": "mcp-server-zotero-dev-monorepo",
-  "version": "0.0.0",
-  "private": true,
+  "version": "1.1.2",
   "description": "MCP server for Zotero plugin development",
+  "bin": {
+    "mcp-server-zotero-dev": "packages/mcp-server/dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  },
   "workspaces": [
     "packages/*"
   ],
   "scripts": {
+    "prepare": "npm run build:server",
     "build": "npm run build -ws",
     "build:plugin": "npm run build -w zotero-plugin-mcp-rdp",
     "build:server": "npm run build -w @introfini/mcp-server-zotero-dev",
